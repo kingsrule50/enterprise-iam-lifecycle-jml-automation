@@ -1,0 +1,5 @@
+"TimestampUTC","RequestID","Stage","Identity","Department","JobTitle","AccountEnabled","FinanceAccess","ITAccess","OtherGroups"
+"2026-11-21T02:09:43.5476851Z","RITM0010001","Joiner","jml.jellis@m365.kingsruleusa.com","Finance","Finance Analyst","True","True","False","<org-wide M365 group>"
+"2026-11-21T02:59:08.8004914Z","RITM0010002","Mover-Before","jml.jellis@m365.kingsruleusa.com","Finance","Finance Analyst","True","True","False","<org-wide M365 group>"
+"2026-11-21T03:06:28.4682929Z","RITM0010002","Mover-After","jml.jellis@m365.kingsruleusa.com","IT","IT Support Analyst","True","False","True","<org-wide M365 group>;LAB-Dynamic-IT-Users"
+"2026-11-22T02:24:35.7252561Z","RITM0010003","Leaver","jml.jellis@m365.kingsruleusa.com","IT","IT Support Analyst","False","False","False","<org-wide M365 group>;LAB-Dynamic-IT-Users"

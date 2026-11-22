@@ -1,0 +1,5 @@
+"TimestampUTC","RequestID","Stage","Identity","Department","JobTitle","AccountEnabled","FinanceAccess","ITAccess","OU","OtherGroups"
+"2026-11-21T01:53:33.9410013Z","RITM0010001","Joiner","jml.jellis","Finance","Finance Analyst","True","True","False","OU=Finance,OU=JML-Lab,DC=securitylab,DC=kingsruleusa,DC=com",""
+"2026-11-21T02:51:21.7082958Z","RITM0010002","Mover-Before","jml.jellis","Finance","Finance Analyst","True","True","False","OU=Finance,OU=JML-Lab,DC=securitylab,DC=kingsruleusa,DC=com",""
+"2026-11-21T02:56:25.4833011Z","RITM0010002","Mover-After","jml.jellis","IT","IT Support Analyst","True","False","True","OU=IT,OU=JML-Lab,DC=securitylab,DC=kingsruleusa,DC=com",""
+"2026-11-22T02:40:40.6208842Z","RITM0010003","Leaver","jml.jellis","IT","IT Support Analyst","False","False","False","OU=Disabled-Users,OU=JML-Lab,DC=securitylab,DC=kingsruleusa,DC=com",""

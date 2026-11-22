@@ -1,0 +1,8 @@
+# Never commit unredacted evidence or local artefacts
+evidence/*-JML-Evidence.csv
+!evidence/*-redacted.csv
+*.log
+*.transcript.txt
+.vscode/
+Thumbs.db
+.DS_Store
