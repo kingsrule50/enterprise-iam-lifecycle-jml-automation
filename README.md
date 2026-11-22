@@ -37,29 +37,7 @@ I built this lab to show a repeatable, auditable process that answers all four: 
 
 ## Architecture and Workflow
 
-```mermaid
-flowchart LR
-    subgraph ITSM[ServiceNow PDI]
-        CI[Catalog item:<br/>JML Access Request] --> RITM[RITM + simulated approval]
-        RITM --> NOTES[Fulfilment notes<br/>+ findings]
-        NOTES --> CLOSE[Tasks closed<br/>RITM Closed Complete]
-    end
-    subgraph OPS[Operator workstation]
-        GATE{Ticket gate<br/>RITM required}
-    end
-    subgraph ONPREM[Hyper-V lab]
-        DC01[(DC01<br/>AD DS + DNS)]
-    end
-    subgraph CLOUD[Microsoft Entra ID - shared dev tenant]
-        ENTRA[(Cloud-only test user<br/>+ lab security groups)]
-    end
-    RITM --> GATE
-    GATE -->|ActiveDirectory module| DC01
-    GATE -->|Microsoft Graph PowerShell| ENTRA
-    DC01 --> EV[Evidence CSVs<br/>timestamped per stage]
-    ENTRA --> EV
-    EV --> NOTES
-```
+![JML architecture: ServiceNow request intake, ticket-gated PowerShell on the operator workstation, Active Directory on DC01, Microsoft Entra ID, per-stage evidence and findings](docs/architecture.svg)
 
 **Scope boundary:** the AD account and the Entra account are administered **independently**. Directory synchronization (Entra Connect) and automated ServiceNow fulfilment are **not** implemented. This is a lab simulation using test identities only.
 

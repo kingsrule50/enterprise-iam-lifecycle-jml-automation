@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" width="1600" height="960" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arwG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#111a2e"/>
+    </linearGradient>
+    <!-- reusable icons -->
+    <g id="person">
+      <circle cx="0" cy="-14" r="11" fill="currentColor"/>
+      <path d="M-20,22 C-20,2 -10,-2 0,-2 C10,-2 20,2 20,22 Z" fill="currentColor"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="960" rx="18" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="800" y="48" text-anchor="middle" font-size="28" font-weight="700" fill="#f1f5f9">Enterprise IAM Lifecycle (JML) · Architecture</text>
+  <text x="800" y="76" text-anchor="middle" font-size="15" fill="#94a3b8">Approved request → ticket-gated PowerShell change → least-privilege validation → timestamped evidence → ticket closure</text>
+
+  <!-- Lifecycle strip -->
+  <g transform="translate(0,0)">
+    <rect x="300" y="96" width="1000" height="92" rx="14" fill="#16213a" stroke="#2b3a5c"/>
+    <g transform="translate(420,140)" color="#38bdf8"><use href="#person"/></g>
+    <text x="455" y="128" font-size="17" font-weight="700" fill="#e2e8f0">Joiner</text>
+    <text x="455" y="148" font-size="13" fill="#94a3b8">Finance Analyst</text>
+    <text x="455" y="166" font-size="12" fill="#38bdf8">RITM0010001</text>
+
+    <path d="M590,142 H700" stroke="#64748b" stroke-width="3" marker-end="url(#arw)"/>
+
+    <g transform="translate(750,140)" color="#a78bfa"><use href="#person"/></g>
+    <text x="785" y="128" font-size="17" font-weight="700" fill="#e2e8f0">Mover</text>
+    <text x="785" y="148" font-size="13" fill="#94a3b8">→ IT Support Analyst</text>
+    <text x="785" y="166" font-size="12" fill="#a78bfa">RITM0010002</text>
+
+    <path d="M945,142 H1040" stroke="#64748b" stroke-width="3" marker-end="url(#arw)"/>
+
+    <g transform="translate(1090,140)" color="#f87171"><use href="#person"/></g>
+    <path d="M1072,122 L1108,158 M1108,122 L1072,158" stroke="#0b1220" stroke-width="5"/>
+    <path d="M1072,122 L1108,158 M1108,122 L1072,158" stroke="#f87171" stroke-width="3"/>
+    <text x="1125" y="128" font-size="17" font-weight="700" fill="#e2e8f0">Leaver</text>
+    <text x="1125" y="148" font-size="13" fill="#94a3b8">Disabled · revoked</text>
+    <text x="1125" y="166" font-size="12" fill="#f87171">RITM0010003</text>
+  </g>
+
+  <!-- ===== Zone 1: ServiceNow ===== -->
+  <rect x="40" y="220" width="400" height="560" rx="16" fill="#132a1f" stroke="#2f6b4a" stroke-width="2"/>
+  <rect x="40" y="220" width="400" height="48" rx="16" fill="#1d4d34"/>
+  <rect x="40" y="250" width="400" height="18" fill="#1d4d34"/>
+  <!-- headset/ticket badge -->
+  <circle cx="76" cy="244" r="15" fill="#62d84e"/>
+  <path d="M68,240 h16 v10 h-16 z M71,240 v-4 h10 v4" fill="none" stroke="#0b1220" stroke-width="2"/>
+  <text x="102" y="251" font-size="19" font-weight="700" fill="#ecfdf5">ServiceNow PDI · ITSM</text>
+
+  <!-- step: catalog item -->
+  <g transform="translate(70,300)">
+    <rect width="340" height="84" rx="12" fill="#183a2a" stroke="#2f6b4a"/>
+    <!-- catalog icon -->
+    <rect x="18" y="18" width="40" height="48" rx="5" fill="#62d84e"/>
+    <path d="M26,32 h24 M26,42 h24 M26,52 h16" stroke="#0b1220" stroke-width="3" stroke-linecap="round"/>
+    <text x="74" y="38" font-size="16" font-weight="700" fill="#ecfdf5">Catalog item</text>
+    <text x="74" y="60" font-size="13" fill="#a7f3d0">JML Access Request · 6 variables</text>
+  </g>
+  <path d="M240,384 V408" stroke="#4ade80" stroke-width="3" marker-end="url(#arwG)"/>
+  <!-- step: RITM + approval -->
+  <g transform="translate(70,412)">
+    <rect width="340" height="84" rx="12" fill="#183a2a" stroke="#2f6b4a"/>
+    <!-- ticket icon -->
+    <path d="M18,24 h40 v10 a6,6 0 0 0 0,16 v10 h-40 v-10 a6,6 0 0 0 0,-16 z" fill="#62d84e"/>
+    <path d="M30,42 l5,5 l10,-11" fill="none" stroke="#0b1220" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="74" y="38" font-size="16" font-weight="700" fill="#ecfdf5">RITM + approval</text>
+    <text x="74" y="60" font-size="13" fill="#a7f3d0">Simulated, scope recorded in notes</text>
+  </g>
+  <path d="M240,496 V520" stroke="#4ade80" stroke-width="3" marker-end="url(#arwG)"/>
+  <!-- step: notes -->
+  <g transform="translate(70,524)">
+    <rect width="340" height="84" rx="12" fill="#183a2a" stroke="#2f6b4a"/>
+    <!-- notes icon -->
+    <rect x="18" y="18" width="40" height="48" rx="5" fill="#62d84e"/>
+    <path d="M26,30 h24 M26,40 h24 M26,50 h12" stroke="#0b1220" stroke-width="3" stroke-linecap="round"/>
+    <path d="M44,50 l12,-12 l5,5 l-12,12 h-5 z" fill="#0b1220"/>
+    <text x="74" y="38" font-size="16" font-weight="700" fill="#ecfdf5">Fulfilment notes</text>
+    <text x="74" y="60" font-size="13" fill="#a7f3d0">Validation results + findings</text>
+  </g>
+  <path d="M240,608 V632" stroke="#4ade80" stroke-width="3" marker-end="url(#arwG)"/>
+  <!-- step: closed -->
+  <g transform="translate(70,636)">
+    <rect width="340" height="84" rx="12" fill="#183a2a" stroke="#2f6b4a"/>
+    <circle cx="38" cy="42" r="22" fill="#62d84e"/>
+    <path d="M27,42 l8,8 l15,-16" fill="none" stroke="#0b1220" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="74" y="38" font-size="16" font-weight="700" fill="#ecfdf5">Closed Complete</text>
+    <text x="74" y="60" font-size="13" fill="#a7f3d0">Catalog tasks closed in order</text>
+  </g>
+  <text x="240" y="760" text-anchor="middle" font-size="12" fill="#6ee7b7">One request per stage · audit trail per RITM</text>
+
+  <!-- ===== Zone 2: Operator workstation ===== -->
+  <rect x="530" y="220" width="400" height="360" rx="16" fill="#1a1f3a" stroke="#3b4a8a" stroke-width="2"/>
+  <rect x="530" y="220" width="400" height="48" rx="16" fill="#28306a"/>
+  <rect x="530" y="250" width="400" height="18" fill="#28306a"/>
+  <!-- laptop badge -->
+  <rect x="556" y="234" width="32" height="20" rx="3" fill="#818cf8"/>
+  <path d="M550,257 h44 l-4,5 h-36 z" fill="#818cf8"/>
+  <text x="604" y="251" font-size="19" font-weight="700" fill="#eef2ff">Operator workstation</text>
+
+  <!-- ticket gate -->
+  <g transform="translate(560,290)">
+    <rect width="340" height="92" rx="12" fill="#232a52" stroke="#4f5fb0"/>
+    <!-- shield + lock -->
+    <path d="M38,14 l24,9 v18 c0,18 -12,30 -24,36 c-12,-6 -24,-18 -24,-36 v-18 z" fill="#fbbf24"/>
+    <rect x="29" y="44" width="18" height="14" rx="2" fill="#1a1f3a"/>
+    <path d="M32,44 v-5 a6,6 0 0 1 12,0 v5" fill="none" stroke="#1a1f3a" stroke-width="3"/>
+    <text x="78" y="40" font-size="16" font-weight="700" fill="#fef3c7">Ticket gate</text>
+    <text x="78" y="60" font-size="13" fill="#c7d2fe" font-family="Consolas, Menlo, monospace">^RITM\d{7}$ or STOP</text>
+    <text x="78" y="78" font-size="12" fill="#a5b4fc">+ tenant · UPN · tag · group-ID checks</text>
+  </g>
+
+  <!-- terminals -->
+  <g transform="translate(560,400)">
+    <rect width="165" height="150" rx="12" fill="#232a52" stroke="#4f5fb0"/>
+    <rect x="18" y="16" width="129" height="62" rx="6" fill="#0b1220" stroke="#5391fe"/>
+    <path d="M30,36 l10,8 l-10,8" fill="none" stroke="#5391fe" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M46,54 h18" stroke="#5391fe" stroke-width="3" stroke-linecap="round"/>
+    <text x="82" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#eef2ff">PowerShell 5.1</text>
+    <text x="82" y="122" text-anchor="middle" font-size="12" fill="#a5b4fc">ActiveDirectory</text>
+    <text x="82" y="139" text-anchor="middle" font-size="11" fill="#818cf8">window: DC01 - AD</text>
+  </g>
+  <g transform="translate(735,400)">
+    <rect width="165" height="150" rx="12" fill="#232a52" stroke="#4f5fb0"/>
+    <rect x="18" y="16" width="129" height="62" rx="6" fill="#0b1220" stroke="#5391fe"/>
+    <path d="M30,36 l10,8 l-10,8" fill="none" stroke="#5391fe" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M46,54 h18" stroke="#5391fe" stroke-width="3" stroke-linecap="round"/>
+    <text x="82" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#eef2ff">PowerShell 7</text>
+    <text x="82" y="122" text-anchor="middle" font-size="12" fill="#a5b4fc">Graph SDK 2.41.0</text>
+    <text x="82" y="139" text-anchor="middle" font-size="11" fill="#818cf8">window: GRAPH (cloud)</text>
+  </g>
+
+  <!-- ===== Evidence ===== -->
+  <rect x="530" y="620" width="400" height="160" rx="16" fill="#2a2414" stroke="#8a6d1f" stroke-width="2"/>
+  <!-- csv doc icon -->
+  <g transform="translate(556,646)">
+    <path d="M0,0 h44 l16,16 v76 h-60 z" fill="#facc15"/>
+    <path d="M44,0 v16 h16" fill="#ca9a04"/>
+    <rect x="8" y="30" width="44" height="40" fill="#2a2414"/>
+    <path d="M8,43 h44 M8,57 h44 M23,30 v40 M38,30 v40" stroke="#facc15" stroke-width="2"/>
+    <text x="30" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#2a2414">CSV</text>
+  </g>
+  <text x="636" y="664" font-size="17" font-weight="700" fill="#fef9c3">Evidence (per stage)</text>
+  <text x="636" y="688" font-size="13" fill="#fde68a">Timestamped rows in both directories:</text>
+  <text x="636" y="708" font-size="13" fill="#fde68a">Joiner · Mover-Before · Mover-After · Leaver</text>
+  <text x="636" y="732" font-size="13" fill="#fde68a">OtherGroups column → catches access</text>
+  <text x="636" y="750" font-size="13" fill="#fde68a">the request never granted</text>
+
+  <!-- ===== Zone 3: On-prem AD ===== -->
+  <rect x="1020" y="220" width="540" height="270" rx="16" fill="#0f2233" stroke="#1f5f8b" stroke-width="2"/>
+  <rect x="1020" y="220" width="540" height="48" rx="16" fill="#163d5c"/>
+  <rect x="1020" y="250" width="540" height="18" fill="#163d5c"/>
+  <!-- windows badge -->
+  <g transform="translate(1046,232)">
+    <rect width="11" height="11" fill="#38bdf8"/><rect x="13" width="11" height="11" fill="#38bdf8"/>
+    <rect y="13" width="11" height="11" fill="#38bdf8"/><rect x="13" y="13" width="11" height="11" fill="#38bdf8"/>
+  </g>
+  <text x="1082" y="251" font-size="19" font-weight="700" fill="#e0f2fe">On-premises · Hyper-V lab</text>
+
+  <!-- server icon -->
+  <g transform="translate(1050,292)">
+    <rect width="70" height="34" rx="5" fill="#38bdf8"/>
+    <rect y="40" width="70" height="34" rx="5" fill="#38bdf8"/>
+    <rect y="80" width="70" height="34" rx="5" fill="#38bdf8"/>
+    <circle cx="56" cy="17" r="4" fill="#0b1220"/><circle cx="56" cy="57" r="4" fill="#0b1220"/><circle cx="56" cy="97" r="4" fill="#0b1220"/>
+    <path d="M10,17 h30 M10,57 h30 M10,97 h30" stroke="#0b1220" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="1085" y="430" text-anchor="middle" font-size="16" font-weight="700" fill="#e0f2fe">DC01</text>
+  <text x="1085" y="450" text-anchor="middle" font-size="12" fill="#7dd3fc">AD DS + DNS</text>
+  <text x="1085" y="467" text-anchor="middle" font-size="12" fill="#7dd3fc">Server 2025</text>
+
+  <!-- OU tree -->
+  <g transform="translate(1160,292)" font-size="13">
+    <text x="0" y="0" font-size="14" font-weight="700" fill="#e0f2fe">OU=JML-Lab</text>
+    <path d="M8,8 V96 M8,30 H24 M8,63 H24 M8,96 H24" stroke="#38bdf8" stroke-width="2" fill="none"/>
+    <!-- folder glyphs -->
+    <path d="M28,22 h8 l3,3 h11 v12 h-22 z" fill="#38bdf8"/><text x="58" y="35" fill="#bae6fd">Finance</text>
+    <path d="M28,55 h8 l3,3 h11 v12 h-22 z" fill="#38bdf8"/><text x="58" y="68" fill="#bae6fd">IT</text>
+    <path d="M28,88 h8 l3,3 h11 v12 h-22 z" fill="#f87171"/><text x="58" y="101" fill="#fecaca">Disabled-Users</text>
+    <text x="0" y="138" font-size="14" font-weight="700" fill="#e0f2fe">Security groups</text>
+    <text x="0" y="158" fill="#bae6fd">SG-JML-LAB-Finance · SG-JML-LAB-IT</text>
+    <text x="0" y="180" font-size="12" fill="#7dd3fc">jml.jellis · disabled + password scrambled at leaver</text>
+  </g>
+
+  <!-- ===== Zone 4: Entra ===== -->
+  <rect x="1020" y="520" width="540" height="300" rx="16" fill="#0f1d3a" stroke="#2563eb" stroke-width="2"/>
+  <rect x="1020" y="520" width="540" height="48" rx="16" fill="#1e3a8a"/>
+  <rect x="1020" y="550" width="540" height="18" fill="#1e3a8a"/>
+  <!-- cloud badge -->
+  <path d="M1046,556 a8,8 0 0 1 2,-15 a11,11 0 0 1 21,-3 a8,8 0 0 1 4,18 z" fill="#60a5fa"/>
+  <text x="1084" y="551" font-size="19" font-weight="700" fill="#dbeafe">Microsoft Entra ID · shared dev tenant</text>
+
+  <!-- identity icon: cloud with person -->
+  <g transform="translate(1048,592)">
+    <path d="M10,64 a22,22 0 0 1 6,-43 a30,30 0 0 1 56,-6 a22,22 0 0 1 8,49 z" fill="#3b82f6"/>
+    <g transform="translate(46,46) scale(0.7)" color="#dbeafe"><use href="#person"/></g>
+  </g>
+  <text x="1092" y="688" text-anchor="middle" font-size="14" font-weight="700" fill="#dbeafe">Cloud-only user</text>
+  <text x="1092" y="706" text-anchor="middle" font-size="12" fill="#93c5fd">no licence</text>
+
+  <g transform="translate(1170,600)" font-size="13">
+    <text x="0" y="0" font-size="14" font-weight="700" fill="#dbeafe">Lab security groups</text>
+    <text x="0" y="20" fill="#bfdbfe">SG-JML-LAB-Cloud-Finance · SG-JML-LAB-Cloud-IT</text>
+    <text x="0" y="48" font-size="14" font-weight="700" fill="#dbeafe">Leaver controls</text>
+    <text x="0" y="68" fill="#bfdbfe">Disable → revoke sessions → remove lab groups</text>
+    <text x="0" y="88" fill="#bfdbfe">Sign-in log: <tspan fill="#f87171" font-weight="700">AADSTS50057</tspan> (blocked)</text>
+  </g>
+
+  <!-- Findings -->
+  <g transform="translate(1040,724)">
+    <rect width="500" height="80" rx="10" fill="#3a1414" stroke="#b45309"/>
+    <path d="M22,14 l16,28 h-32 z" fill="#f59e0b"/>
+    <text x="22" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#3a1414">!</text>
+    <text x="52" y="28" font-size="13" font-weight="700" fill="#fed7aa">F1 · Org-wide M365 group: auto-added at joiner, kept at disable</text>
+    <path d="M22,48 l16,28 h-32 z" fill="#f59e0b"/>
+    <text x="22" y="72" text-anchor="middle" font-size="16" font-weight="900" fill="#3a1414">!</text>
+    <text x="52" y="58" font-size="13" font-weight="700" fill="#fed7aa">F2 · Ownerless dynamic security group (department = IT):</text>
+    <text x="52" y="74" font-size="13" fill="#fdba74">granted by the mover's attribute change, kept by the disabled leaver</text>
+  </g>
+
+  <!-- ===== Flow arrows ===== -->
+  <!-- ServiceNow RITM -> ticket gate -->
+  <path d="M410,454 C470,454 480,336 556,336" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arw)"/>
+  <text x="462" y="462" font-size="12" fill="#cbd5e1">approved</text>
+  <text x="462" y="477" font-size="12" fill="#cbd5e1">RITM</text>
+
+  <!-- gate/terminals -> DC01 -->
+  <path d="M900,336 C960,336 990,350 1044,350" fill="none" stroke="#38bdf8" stroke-width="3" marker-end="url(#arw)"/>
+  <text x="944" y="326" font-size="12" fill="#7dd3fc">AD cmdlets</text>
+  <!-- PS7 -> Entra -->
+  <path d="M900,475 C980,475 990,640 1044,640" fill="none" stroke="#60a5fa" stroke-width="3" marker-end="url(#arw)"/>
+  <text x="940" y="462" font-size="12" fill="#93c5fd">Graph API</text>
+
+  <!-- DC01 & Entra -> evidence -->
+  <path d="M1020,470 C960,500 960,640 932,660" fill="none" stroke="#facc15" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arw)"/>
+  <path d="M1020,760 C980,760 960,740 932,730" fill="none" stroke="#facc15" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arw)"/>
+  <!-- evidence -> ServiceNow notes -->
+  <path d="M530,700 C480,700 470,566 412,566" fill="none" stroke="#facc15" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arw)"/>
+  <text x="452" y="728" font-size="12" fill="#fde68a">results →</text>
+  <text x="452" y="744" font-size="12" fill="#fde68a">work notes</text>
+
+  <!-- Footer -->
+  <rect x="40" y="850" width="1520" height="76" rx="12" fill="#16213a" stroke="#2b3a5c"/>
+  <text x="70" y="882" font-size="14" font-weight="700" fill="#e2e8f0">Scope boundary</text>
+  <text x="70" y="906" font-size="13" fill="#94a3b8">AD and Entra accounts are administered independently: no directory sync, no automated ServiceNow fulfilment. Test identities only. Every write sits behind the ticket gate.</text>
+  <g font-size="12" fill="#94a3b8">
+    <path d="M1240,880 h28" stroke="#94a3b8" stroke-width="3"/><text x="1276" y="884">change / control flow</text>
+    <path d="M1240,904 h28" stroke="#facc15" stroke-width="2.5" stroke-dasharray="7 5"/><text x="1276" y="908">evidence flow</text>
+    <path d="M1420,874 l8,14 h-16 z" fill="#f59e0b"/><text x="1436" y="886">finding</text>
+  </g>
+</svg>
