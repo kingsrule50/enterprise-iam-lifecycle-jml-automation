@@ -1,7 +1,7 @@
 # Enterprise IAM Lifecycle: Joiner · Mover · Leaver (JML)
 
 **Lab 1 · Hands-on JML operations across Active Directory, Microsoft Entra ID, Microsoft Graph PowerShell and ServiceNow**
-Series: **Lab 1: Joiner/Mover/Leaver** · Lab 2: SSO + SCIM provisioning (in progress) · [Lab 3: Periodic access reviews](https://github.com/kingsrule50/enterprise-entra-access-reviews-governance) · Lab 4: request-driven JML automation with `-WhatIf`, ticket gating, logging and Pester tests (planned)
+Series: **Lab 1: Joiner/Mover/Leaver** · [Lab 2: SSO + SCIM provisioning](https://github.com/kingsrule50/enterprise-entra-sso-scim-provisioning) · [Lab 3: Periodic access reviews](https://github.com/kingsrule50/enterprise-entra-access-reviews-governance) · Lab 4: request-driven JML automation with `-WhatIf`, ticket gating, logging and Pester tests (planned)
 
 ![PowerShell](https://img.shields.io/badge/PowerShell-7.x%20%7C%205.1-5391FE?logo=powershell&logoColor=white)
 ![Entra ID](https://img.shields.io/badge/Microsoft%20Entra%20ID-Identity-0078D4?logo=microsoft&logoColor=white)
